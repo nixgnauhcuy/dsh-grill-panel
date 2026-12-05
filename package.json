@@ -1,0 +1,59 @@
+{
+  "name": "dsh-grill-panel",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Answer a Grill Me round in the DSH right sidebar instead of the composer.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "grill-me",
+    "grilling",
+    "sidebar"
+  ],
+  "license": "MIT",
+  "author": "nixgnauhcuy",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nixgnauhcuy/dsh-grill-panel.git"
+  },
+  "homepage": "https://github.com/nixgnauhcuy/dsh-grill-panel#readme",
+  "bugs": {
+    "url": "https://github.com/nixgnauhcuy/dsh-grill-panel/issues"
+  },
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "scripts/install.mjs"
+  ],
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "test": "node --test test/*.test.mjs",
+    "pack": "node scripts/pack.mjs"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.3 <0.3.0"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}

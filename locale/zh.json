@@ -1,0 +1,21 @@
+{
+  "title": "Grill Me",
+  "count": "{n} 个问题",
+  "progress": "{0}/{1} 已答",
+  "pending": "正在等待会话数据…",
+  "emptyTitle": "当前没有待答轮次",
+  "emptyBody": "当对话中出现 Grill Me 轮次时，问题会显示在这里。你也可以照常在对话里作答。",
+  "submit": "发送答案",
+  "sending": "发送中…",
+  "sent": "答案已发送",
+  "errorPrefix": "发送失败：",
+  "retry": "重试",
+  "hint": "未作答的问题会在发送时跳过",
+  "turnOff": "本会话不再自动打开",
+  "turnOn": "恢复自动打开",
+  "offHint": "本会话中该面板不会自动打开。",
+  "custom": "其他答案",
+  "customPlaceholder": "输入你自己的回答…",
+  "recommended": "推荐"
+}
+

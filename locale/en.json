@@ -1,0 +1,21 @@
+{
+  "title": "Grill Me",
+  "count": "{n} question(s)",
+  "progress": "{0}/{1} answered",
+  "pending": "Waiting for the session data to arrive…",
+  "emptyTitle": "No open round",
+  "emptyBody": "When a Grill Me round is detected in this conversation, its questions show up here. You can keep answering in the chat as usual.",
+  "submit": "Send answers",
+  "sending": "Sending…",
+  "sent": "Answers sent",
+  "errorPrefix": "Could not send: ",
+  "retry": "Retry",
+  "hint": "Unanswered questions are skipped",
+  "turnOff": "Turn off for this session",
+  "turnOn": "Turn auto-open back on",
+  "offHint": "This panel will not open by itself in this session.",
+  "custom": "Something else",
+  "customPlaceholder": "Type your own answer…",
+  "recommended": "Recommended"
+}
+

@@ -1,0 +1,5 @@
+# Host half of dsh-grill-panel: one row in the profile's plugin tree that owns the
+# `grillMe` session projection. The row id becomes the local binding name.
+- insert:
+    - id: grill-panel
+      name: dsh-grill-panel
