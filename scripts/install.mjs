@@ -19,7 +19,7 @@ import { fileURLToPath } from 'node:url'
 
 const NAME = 'dsh-grill-panel'
 const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const COPY = ['package.json', 'cordis.patch.yml', 'README.md', 'LICENSE', 'lib', 'locale']
+const COPY = ['package.json', 'cordis.patch.yml', 'README.md', 'README.zh.md', 'LICENSE', 'lib', 'locale']
 
 function argValue(flag) {
   const index = process.argv.indexOf(flag)

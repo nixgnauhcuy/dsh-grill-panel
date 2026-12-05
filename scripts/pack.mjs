@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url'
 const NAME = 'dsh-grill-panel'
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const MANIFEST = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'))
-const FILES = ['package.json', 'cordis.patch.yml', 'README.md', 'LICENSE', 'lib', 'locale', 'scripts/install.mjs']
+const FILES = ['package.json', 'cordis.patch.yml', 'README.md', 'README.zh.md', 'LICENSE', 'lib', 'locale', 'scripts/install.mjs']
 
 function argValue(flag) {
   const index = process.argv.indexOf(flag)

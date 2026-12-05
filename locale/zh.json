@@ -16,6 +16,7 @@
   "offHint": "本会话中该面板不会自动打开。",
   "custom": "其他答案",
   "customPlaceholder": "输入你自己的回答…",
-  "recommended": "推荐"
+  "recommended": "推荐",
+  "meta": { "detail": "README.zh.md" }
 }
 

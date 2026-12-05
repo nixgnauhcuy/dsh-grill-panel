@@ -1,5 +1,7 @@
 # dsh-grill-panel
 
+English | [中文](README.zh.md)
+
 [![ci](https://github.com/nixgnauhcuy/dsh-grill-panel/actions/workflows/ci.yml/badge.svg)](https://github.com/nixgnauhcuy/dsh-grill-panel/actions/workflows/ci.yml)
 
 Answer a **Grill Me** round in the DSH right sidebar: the questions come from the
@@ -84,6 +86,10 @@ from `package.json` and git:
 node scripts/market.mjs           # add the current version at HEAD
 node scripts/market.mjs --check   # fail unless HEAD is listed (CI gate)
 ```
+
+The release gate accepts a listed commit that the tag contains, so the order is:
+commit the code, run `node scripts/market.mjs` (it pins that commit), commit
+`market/index.json`, then tag.
 
 ### From a release zip (no Node, no git)
 

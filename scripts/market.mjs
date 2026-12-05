@@ -73,8 +73,23 @@ const git = (...args) => {
 const version = flagValue('--version') ?? pkg.version
 const commit = flagValue('--commit') ?? git('rev-parse', 'HEAD')
 const checkOnly = argv.includes('--check')
+const ancestorOf = flagValue('--ancestor-of')
 const explicitTime = Number(flagValue('--time') ?? 0)
 const publishTimestamp = checkOnly ? explicitTime : explicitTime || Number(git('show', '-s', '--format=%ct', commit))
+
+/** Whether `ancestor` is reachable from `descendant` in this checkout. */
+function isAncestor(ancestor, descendant) {
+  if (typeof ancestor !== 'string' || ancestor === '' || typeof descendant !== 'string' || descendant === '') return false
+  try {
+    execFileSync('git', ['merge-base', '--is-ancestor', ancestor, descendant], {
+      cwd: repoRoot,
+      stdio: ['ignore', 'ignore', 'pipe'],
+    })
+    return true
+  } catch {
+    return false
+  }
+}
 
 /** Ascending SemVer precedence, good enough for the versions this repo publishes. */
 function compareVersions(left, right) {
@@ -97,15 +112,21 @@ const previous = existsSync(indexPath) ? JSON.parse(readFileSync(indexPath, 'utf
 const previousVersions = previous?.plugins?.[0]?.versions ?? []
 
 if (checkOnly) {
-  const listed = previousVersions.some((entry) => entry.version === version && entry.source?.commit === commit)
-  if (!listed) {
-    console.error(
-      `market/index.json does not list ${pkg.name}@${version} at ${commit}.\n` +
-        `Run \`node scripts/market.mjs\` and commit market/index.json before tagging, or pass --version/--commit.`,
-    )
+  const listed = previousVersions.find((entry) => entry.version === version)
+  const ok = listed !== undefined && (ancestorOf === undefined
+    ? listed.source?.commit === commit
+    : isAncestor(listed.source?.commit, ancestorOf))
+  if (!ok) {
+    console.error(ancestorOf === undefined
+      ? `market/index.json does not list ${pkg.name}@${version} at ${commit}.\n` +
+        'Run `node scripts/market.mjs` and commit market/index.json before tagging, or pass --version/--commit.'
+      : `market/index.json does not list ${pkg.name}@${version} at or before ${ancestorOf}.\n` +
+        'Commit the release code, run `node scripts/market.mjs` so the index pins that commit, commit the index, then tag.')
     process.exit(1)
   }
-  console.log(`market/index.json lists ${pkg.name}@${version} at ${commit}`)
+  console.log(ancestorOf === undefined
+    ? `market/index.json lists ${pkg.name}@${version} at ${commit}`
+    : `market/index.json lists ${pkg.name}@${version} at ${listed.source.commit} (ancestor of ${ancestorOf})`)
   process.exit(0)
 }
 
