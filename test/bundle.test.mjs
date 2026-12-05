@@ -95,7 +95,7 @@ test('apply() registers the tab type, its keyed body, and its chip title', () =>
   assert.equal(types[0].id, 'grill-me')
   assert.equal(types[0].kind, 'grill-me')
   assert.equal(types[0].multiple, false)
-  assert.equal(types[0].keepMounted, false)
+  assert.equal(types[0].keepMounted, true)
   assert.equal(typeof types[0].title, 'function')
   assert.equal(types[0].title('grill-me'), 'Grill Me')
   assert.equal(types[0].guide[0].id, 'grill-me')
