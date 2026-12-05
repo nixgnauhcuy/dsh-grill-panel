@@ -26,7 +26,7 @@ const INDEX_URL = 'https://raw.githubusercontent.com/nixgnauhcuy/dsh-grill-panel
 /** Everything about the entry except the versions list. */
 const ENTRY = {
   name: pkg.name,
-  title: { en: 'Grill Me answer panel', zh: 'Grill Me 答题面板' },
+  title: { en: 'Grill Me panel', zh: 'Grill Me 面板' },
   description: {
     en: 'Turns a Grill Me / grilling round in the right sidebar into a real answer panel: radio and checkbox choices, a custom-answer box, and one serialized reply that leaves your composer draft untouched.',
     zh: '把右侧栏里的 Grill Me / grilling 访谈变成可点选的答题面板：单选、多选、自定义回答，一次结构化发回，且不碰输入框里的草稿。',

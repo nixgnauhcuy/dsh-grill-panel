@@ -24,8 +24,8 @@
     {
       "name": "dsh-grill-panel",
       "title": {
-        "en": "Grill Me answer panel",
-        "zh": "Grill Me 答题面板"
+        "en": "Grill Me panel",
+        "zh": "Grill Me 面板"
       },
       "description": {
         "en": "Turns a Grill Me / grilling round in the right sidebar into a real answer panel: radio and checkbox choices, a custom-answer box, and one serialized reply that leaves your composer draft untouched.",
@@ -51,11 +51,11 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishTimestamp": 1796438627,
+          "publishTimestamp": 1796439583,
           "source": {
             "type": "git",
             "url": "https://github.com/nixgnauhcuy/dsh-grill-panel",
-            "commit": "b768edf29bff935952d36cfde1ddb0859a9ca045"
+            "commit": "8490fe5828f63137bbcf216d153255878df70d91"
           },
           "engines": {
             "dsh": ">=0.2.2-rc.3 <0.3.0"
