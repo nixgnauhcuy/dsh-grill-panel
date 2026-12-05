@@ -36,7 +36,7 @@
   ],
   "scripts": {
     "build": "node scripts/build-client.mjs",
-    "test": "node --test test/*.test.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
     "pack": "node scripts/pack.mjs"
   },
   "engines": {

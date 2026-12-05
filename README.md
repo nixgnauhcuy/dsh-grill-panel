@@ -104,7 +104,7 @@ stock desktop app. The plugin needs no permissions and no API keys.
 
 ```powershell
 node scripts/build-client.mjs   # writes lib/ (committed, since there is no install-time build)
-node --test test/               # 34 checks
+node --test "test/*.test.mjs"   # 34 checks
 node scripts/pack.mjs           # dist/dsh-grill-panel-<version>.zip
 node scripts/install.mjs        # local profile install for manual testing
 ```
