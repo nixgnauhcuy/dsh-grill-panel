@@ -21,6 +21,8 @@ jobs:
         run: node --test "test/*.test.mjs"
       - name: Pack the distributable zip
         run: node scripts/pack.mjs
+      - name: Verify the market index lists this tag
+        run: node scripts/market.mjs --check --version "${GITHUB_REF_NAME#v}" --commit "$GITHUB_SHA"
       - name: Publish the release
         uses: softprops/action-gh-release@v2
         with:

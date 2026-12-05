@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "title": {
+    "en": "nixgnauhcuy plugins",
+    "zh": "nixgnauhcuy 的 DSH 插件"
+  },
+  "description": {
+    "en": "DSH plugins by nixgnauhcuy.",
+    "zh": "nixgnauhcuy 的 DSH 插件。"
+  },
+  "metadata": {
+    "categories": {
+      "workflow": {
+        "title": {
+          "en": "Workflow & Automation",
+          "zh": "工作流与自动化"
+        }
+      }
+    },
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-grill-panel",
+      "title": {
+        "en": "Grill Me answer panel",
+        "zh": "Grill Me 答题面板"
+      },
+      "description": {
+        "en": "Turns a Grill Me / grilling round in the right sidebar into a real answer panel: radio and checkbox choices, a custom-answer box, and one serialized reply that leaves your composer draft untouched.",
+        "zh": "把右侧栏里的 Grill Me / grilling 访谈变成可点选的答题面板：单选、多选、自定义回答，一次结构化发回，且不碰输入框里的草稿。"
+      },
+      "author": "nixgnauhcuy",
+      "homepage": "https://github.com/nixgnauhcuy/dsh-grill-panel#readme",
+      "repository": {
+        "url": "https://github.com/nixgnauhcuy/dsh-grill-panel"
+      },
+      "metadata": {
+        "category": "workflow",
+        "keywords": [
+          "grill-me",
+          "grilling",
+          "interview",
+          "sidebar",
+          "questions"
+        ],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796438627,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/nixgnauhcuy/dsh-grill-panel",
+            "commit": "b768edf29bff935952d36cfde1ddb0859a9ca045"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.3 <0.3.0"
+          }
+        }
+      ]
+    }
+  ]
+}

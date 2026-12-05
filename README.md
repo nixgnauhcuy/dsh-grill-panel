@@ -65,6 +65,26 @@ Then restart DeepSeek Harness. To remove it:
 dsh plugin --profile desktop remove dsh-grill-panel
 ```
 
+### From the plugin market (Discover)
+
+This repository publishes its own market index:
+
+```
+https://raw.githubusercontent.com/nixgnauhcuy/dsh-grill-panel/main/market/index.json
+```
+
+Open **Plugins → Discover → Add index source**, paste that URL, and the entry
+shows up with its description and version list. **Install** pins the same git
+commit the GitHub install above pins; **Update** appears when a newer release is
+listed. The index is `market/index.json` (format 1, validated by
+`@deepseek-ai/dsh-plugin-market-index`), and `scripts/market.mjs` regenerates it
+from `package.json` and git:
+
+```powershell
+node scripts/market.mjs           # add the current version at HEAD
+node scripts/market.mjs --check   # fail unless HEAD is listed (CI gate)
+```
+
 ### From a release zip (no Node, no git)
 
 Download `dsh-grill-panel-<version>.zip` from
@@ -106,6 +126,7 @@ stock desktop app. The plugin needs no permissions and no API keys.
 node scripts/build-client.mjs   # writes lib/ (committed, since there is no install-time build)
 node --test "test/*.test.mjs"   # 34 checks
 node scripts/pack.mjs           # dist/dsh-grill-panel-<version>.zip
+node scripts/market.mjs         # market/index.json for Discover
 node scripts/install.mjs        # local profile install for manual testing
 ```
 
@@ -132,6 +153,8 @@ node scripts/install.mjs        # local profile install for manual testing
 | `scripts/build-client.mjs` | Copies the Host half and emits `lib/client.js` |
 | `scripts/install.mjs` | Copies the package into a profile and registers the bundle |
 | `scripts/pack.mjs` | Writes the distributable zip into `dist/` |
+| `scripts/market.mjs` | Regenerates `market/index.json` and checks it against HEAD |
+| `market/index.json` | The plugin market index this repository serves |
 | `cordis.patch.yml` | The one Host row this bundle inserts |
 
 `lib/` is committed on purpose: a git-installed bundle is copied as-is, so the
