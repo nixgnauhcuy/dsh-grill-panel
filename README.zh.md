@@ -11,7 +11,7 @@ Skill 本身没有任何改动。`grill-me` 仍然调用 `grilling`，助手仍�
 ## 它做什么
 
 - 监听已提交的会话事件。只有当 Skill 真的被调用过，一轮回答才算数——一次名为 `grilling`/`grill-me` 的 `skill` 工具调用，或者一条 `source.kind` 为 `skill-invocation` 的注入 `user/message`。一旦进入待答状态，该会话会一直保持（Grill Me 是跨多轮的访谈）；调用任何**其他** Skill 会解除待答状态。
-- 从助手消息里解析这一轮的文法：`❓ **Qn** - **标题**` 形式的标题、`A:`/`A)`/`1.` 形式的选项，以及 `➡️` 开头的建议。只有选项列表明确无歧义时才会显示按钮；任何半匹配的内容都会原样留在对话里，当作普通文本。逐行排列的选项和整段的 `(A) … (B) … (C) …` 排列都支持。
+- 从助手消息里解析这一轮的文法：`❓ **Qn** - **标题**` 形式的标题、`A:`/`A)`/`1.` 形式的选项，以及 `➡️` 开头的建议。只有选项列表明确无歧义时才会显示按钮；任何半匹配的内容都会原样留在对话里，当作普通文本。逐行排列的选项和整段的 `(A) … (B) … (C) …` 排列都支持；`Q8. …` 后面跟一行 `选项：a) …；b) …；c) …` 的写法也认（`推荐 a` 照常高亮）。没有 ❓ 的消息，只有当至少两题各自带两个以上选项时才整体成卡。
 - 高亮 AI 推荐指向的选项（`先 A，B 次之` 会标记 A 和 B；`A > B > C` 这样的排序只标记第一项；`因为`/`由于` 之后的内容视为解释而不是推荐）。高亮从不预选——最终点哪个仍然由你决定。
 - 侧栏标签的标题前会画一个问号图标：插件包为自己的类型注册了 `sidebar.right.pane.tab.title`，同一个图标也是引导胶囊的图标。没有这个插槽的宿主会退回纯文字标题。
 - 当新的一轮在该会话可见时到达，或者你切回一个本客户端已经见过其轮次的会话时，自动打开右侧栏标签。历史回放和页面刷新永远不会弹出面板。
@@ -23,7 +23,7 @@ Skill 本身没有任何改动。`grill-me` 仍然调用 `grilling`，助手仍�
   Q2. Scope of the migration: deprecate in 0.4
   ```
 
-  多选题会列出所有被选中的选项（`web / desktop`），自定义回答永远优先于过期的点选。
+  每题都能多选：选中的选项按选项顺序用 ` / ` 连接（`web / desktop`），由被问的 Agent 自己解释这个组合；自定义回答永远优先于过期的点选。
 
 ## 安装
 
@@ -89,7 +89,7 @@ node dsh-grill-panel/scripts/install.mjs --uninstall
 
 ```powershell
 node scripts/build-client.mjs   # 生成 lib/（已提交，因为安装时不构建）
-node --test "test/*.test.mjs"   # 34 项检查
+node --test "test/*.test.mjs"   # 39 项检查
 node scripts/pack.mjs           # dist/dsh-grill-panel-<version>.zip
 node scripts/market.mjs         # 给发现页用的 market/index.json
 node scripts/install.mjs        # 安装到本地 profile，用于手动测试

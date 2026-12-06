@@ -92,6 +92,27 @@ test('detects multi-select intent only from explicit wording', () => {
   assert.equal(parseRound(single).questions[0].selection, 'single')
 })
 
+test('reads a multi-select hint written in the bold title', () => {
+  const zh = [
+    '❓ **Q1** - **技术栈（多选）**: 你会用哪些？',
+    '',
+    '- **A**: web',
+    '- **B**: desktop',
+    '',
+    '➡️ A、B 都行。',
+  ].join('\n')
+  const en = [
+    '❓ **Q1** - **Channels (select all that apply)**: Which ones?',
+    '',
+    '- **A**: web',
+    '- **B**: desktop',
+    '',
+    '➡️ A and B.',
+  ].join('\n')
+  assert.equal(parseRound(zh).questions[0].selection, 'multi')
+  assert.equal(parseRound(en).questions[0].selection, 'multi')
+})
+
 test('fails closed on anything it cannot prove', () => {
   assert.equal(parseRound('Just a normal assistant reply.\n\nNo questions here.'), null)
   assert.equal(parseRound('❓ **Q1** - **Title only**'), null)
@@ -113,6 +134,50 @@ test('option labels are never invented from prose', () => {
   assert.ok(round)
   assert.equal(round.questions[0].options.length, 0)
   assert.equal(round.questions[0].body, 'What is the rollout date?')
+})
+
+test('parses a round whose options sit behind an inline "选项：" label', () => {
+  const markdown = [
+    'Q8. 上游版本策略：升到哪一版？',
+    '',
+    '0.19.0 才有 MTP；0.20.0 修 xact_len。',
+    '选项：a) 直接 0.21.0；b) 0.20.1（少一处修复）；c) 回移进 0.18 fork（不动 DCD）。 推荐 a，并做成 Phase 0。',
+    '',
+    'Q9. 对象规模与句柄模型：4 万个文件怎么暴露？',
+    '',
+    '选项：a) 会话内懒分配；b) 持久化索引文件；c) 整棵 map 隐藏。 推荐 b（隐藏 + 拒绝写冲突）。',
+  ].join('\n')
+  const round = parseRound(markdown)
+  assert.notEqual(round, null)
+  assert.equal(round.questions.length, 2)
+  const [first, second] = round.questions
+  assert.equal(first.n, 8)
+  assert.deepEqual(first.options.map((option) => option.label), ['A', 'B', 'C'])
+  assert.equal(first.options[0].text, '直接 0.21.0')
+  assert.equal(first.options[2].text, '回移进 0.18 fork（不动 DCD）')
+  assert.equal(first.recommendation, '推荐 a，并做成 Phase 0。')
+  assert.deepEqual(recommendedOptions(first), ['a'])
+  assert.deepEqual(recommendedOptions(second), ['b'])
+  assert.equal(first.body.includes('选项'), false)
+  assert.match(second.body, /4 万个文件怎么暴露/u)
+  assert.equal(second.body.includes('选项'), false)
+})
+
+test('a questionnaire without markers still fails closed on prose alone', () => {
+  assert.equal(parseRound('Q1. 先说清楚范围。\nQ2. 再说命名。\n'), null)
+})
+
+test('a lone label inside an option text does not split the run', () => {
+  const markdown = [
+    '❓ **Q1**: Which handle model?',
+    '',
+    '选项：a) 会话内懒分配，handle = (dirId << 12) | indexInDir；b) 持久化索引；c) 隐藏整棵地图。',
+  ].join('\n')
+  const round = parseRound(markdown)
+  assert.ok(round)
+  const [question] = round.questions
+  assert.deepEqual(question.options.map((option) => option.label), ['A', 'B', 'C'])
+  assert.match(question.options[0].text, /\(dirId << 12\) \| indexInDir/u)
 })
 
 test('serializes answers with the full option text', () => {
@@ -148,6 +213,16 @@ test('multi-select answers keep every selected option', () => {
   assert.equal(
     answerText(question, { picked: [1, 0], custom: '' }),
     'web / desktop',
+  )
+})
+
+test('a single-choice question still carries several picks to the interviewer', () => {
+  const round = parseRound(CANONICAL)
+  const question = round.questions[0]
+  assert.equal(question.selection, 'single')
+  assert.equal(
+    answerText(question, { picked: [2, 0], custom: '' }),
+    'JSON-RPC over stdio / local socket',
   )
 })
 

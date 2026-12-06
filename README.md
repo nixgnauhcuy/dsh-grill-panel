@@ -23,7 +23,10 @@ writes its rounds into the transcript, and you can still answer by hand.
   headers, `A:`/`A)`/`1.`-style options, and `➡️` recommendations. It only shows
   buttons when the option list is unambiguous; anything half-matched is left in
   the chat as ordinary text. Both the line-per-option layout and the
-  one-paragraph `(A) … (B) … (C) …` layout are understood.
+  one-paragraph `(A) … (B) … (C) …` layout are understood, and so is a
+  `Q8. …` line followed by one `选项：a) …；b) …；c) …` line (`推荐 a` still
+  highlights). A message without any `❓` counts as a round only when at least
+  two of its questions each carry two or more options.
 - Highlights the options a recommendation points at (`先 A，B 次之` marks A and B;
   a ranking such as `A > B > C` marks only the first entry; anything after
   `因为`/`由于` is treated as the explanation, not a recommendation). Highlighting
@@ -42,7 +45,8 @@ writes its rounds into the transcript, and you can still answer by hand.
   Q2. Scope of the migration: deprecate in 0.4
   ```
 
-  Multi-select questions list every selected option (`web / desktop`), and a
+  Every question accepts several picks; the answer lists all selected options in
+  option order (`web / desktop`) and the interviewer reads the combination. A
   custom answer always wins over a stale click.
 
 ## Install
@@ -130,7 +134,7 @@ stock desktop app. The plugin needs no permissions and no API keys.
 
 ```powershell
 node scripts/build-client.mjs   # writes lib/ (committed, since there is no install-time build)
-node --test "test/*.test.mjs"   # 34 checks
+node --test "test/*.test.mjs"   # 39 checks
 node scripts/pack.mjs           # dist/dsh-grill-panel-<version>.zip
 node scripts/market.mjs         # market/index.json for Discover
 node scripts/install.mjs        # local profile install for manual testing

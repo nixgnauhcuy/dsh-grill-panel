@@ -574,7 +574,7 @@ function TabTitle(props) {
 }
 
 function OptionRow(props) {
-  const { option, checked, disabled, selection, groupId, index, recommended, t, onSelect } = props
+  const { option, checked, disabled, groupId, index, recommended, t, onSelect } = props
   const [hover, setHover] = react.useState(false)
   const [focused, setFocused] = react.useState(false)
   const base = checked
@@ -604,8 +604,10 @@ function OptionRow(props) {
   },
     h('input', {
       id: `${groupId}-${index}`,
-      type: selection === 'multi' ? 'checkbox' : 'radio',
-      name: groupId,
+      // Every question takes several picks: the answer lists them in option
+      // order and the interviewer reads the combination, so no question forces
+      // the single-choice shape.
+      type: 'checkbox',
       checked,
       disabled,
       style: { accentColor: T.accent, marginTop: 3, width: 14, height: 14, flex: '0 0 auto' },
@@ -633,7 +635,6 @@ function QuestionCard(props) {
     t,
     checked: picked.includes(index),
     disabled,
-    selection: question.selection,
     recommended: recommendedCodes.has(String(option.code || option.label || '').toLowerCase()),
     onSelect: () => onPick(question, index),
   }))
@@ -670,7 +671,7 @@ function QuestionCard(props) {
     question.options.length
       ? h('div', {
         style: S.options,
-        role: question.selection === 'multi' ? 'group' : 'radiogroup',
+        role: 'group',
         'aria-labelledby': `${groupId}-title`,
       }, rows)
       : null,
@@ -741,9 +742,10 @@ function Panel(props) {
   const pick = (question, index) => {
     const current = byId[question.id] || {}
     const picked = Array.isArray(current.picked) ? current.picked : []
-    const nextPicked = question.selection === 'multi'
-      ? (picked.includes(index) ? picked.filter((value) => value !== index) : picked.concat([index]))
-      : [index]
+    // Picking is additive on every question; clicking a picked option drops it.
+    const nextPicked = picked.includes(index)
+      ? picked.filter((value) => value !== index)
+      : picked.concat([index])
     setAnswers({ ...byId, [question.id]: { picked: nextPicked, custom: '' } })
   }
 
