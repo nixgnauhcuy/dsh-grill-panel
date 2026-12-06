@@ -1,6 +1,6 @@
 {
   "name": "dsh-grill-panel",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "type": "module",
   "description": "Answer a Grill Me round in the DSH right sidebar instead of the composer.",
   "keywords": [
