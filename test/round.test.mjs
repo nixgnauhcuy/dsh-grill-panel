@@ -154,7 +154,7 @@ test('parses a round whose options sit behind an inline "选项：" label', () =
   assert.equal(first.n, 8)
   assert.deepEqual(first.options.map((option) => option.label), ['A', 'B', 'C'])
   assert.equal(first.options[0].text, '直接 0.21.0')
-  assert.equal(first.options[2].text, '回移进 0.18 fork（不动 DCD）')
+  assert.equal(first.options[2].text, '回移进 0.18 fork（不动 DCD）。')
   assert.equal(first.recommendation, '推荐 a，并做成 Phase 0。')
   assert.deepEqual(recommendedOptions(first), ['a'])
   assert.deepEqual(recommendedOptions(second), ['b'])
@@ -317,4 +317,47 @@ test('no recommendation means no highlighted option', () => {
   const round = parseRound(CANONICAL)
   assert.deepEqual(recommendedOptions(round.questions[0]), ['a'])
   assert.deepEqual(recommendedOptions({ options: [], recommendation: '' }), [])
+})
+
+test('reads questions joined with a full-width bar and closed-paren options', () => {
+  const round = parseRound([
+    '第一轮：四个必须由你拍板的问题',
+    '',
+    'Q1｜这个模块的最终形态是哪个？ 构建系统投了票，但没投完。',
+    '',
+    'A）传输层进 hal：只放 TinyUSB 和 class。',
+    'B）保持 modules/usb，内部拆三层。',
+    'C）只修 bug，不动结构。',
+    '推荐 A，分两步走：先完成 console 移出。',
+    '',
+    'Q2｜VBUS 的真源放哪？',
+    '',
+    'A）PMIC 新增独立资源。',
+    'B）不改资源模型。',
+    'C）抬到 power 模块。',
+    '推荐 A，因为充电状态不等于 VBUS。',
+  ].join('\n'))
+  assert.ok(round, 'expected a round without a question marker')
+  assert.equal(round.questions.length, 2)
+
+  const [first, second] = round.questions
+  assert.equal(first.body, '这个模块的最终形态是哪个？ 构建系统投了票，但没投完。')
+  assert.deepEqual(first.options.map((option) => option.label), ['A', 'B', 'C'])
+  assert.equal(first.options[0].text, '传输层进 hal：只放 TinyUSB 和 class。')
+  assert.equal(first.recommendation, '推荐 A，分两步走：先完成 console 移出。')
+  assert.deepEqual(recommendedOptions(first), ['a'])
+  assert.deepEqual(recommendedOptions(second), ['a'])
+})
+
+test('a badge on an option is stripped and recommends that option', () => {
+  const round = parseRound([
+    '❓ **Q2** - **真源放哪？**',
+    '',
+    'A）PMIC 新增独立资源。【推荐】',
+    'B）不改资源模型。',
+    'C）抬到 power 模块。',
+  ].join('\n'))
+  const question = round.questions[0]
+  assert.equal(question.options[0].text, 'PMIC 新增独立资源。')
+  assert.deepEqual(recommendedOptions(question), ['a'])
 })

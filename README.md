@@ -25,8 +25,10 @@ writes its rounds into the transcript, and you can still answer by hand.
   the chat as ordinary text. Both the line-per-option layout and the
   one-paragraph `(A) … (B) … (C) …` layout are understood, and so is a
   `Q8. …` line followed by one `选项：a) …；b) …；c) …` line (`推荐 a` still
-  highlights). A message without any `❓` counts as a round only when at least
-  two of its questions each carry two or more options.
+  highlights). Full-width punctuation (`Q1｜…` separators, `（A）`/`A）` options)
+  and an option's own badge (`…【推荐】`) are read the same way. A message
+  without any `❓` counts as a round only when at least two of its questions each
+  carry two or more options.
 - Highlights the options a recommendation points at (`先 A，B 次之` marks A and B;
   a ranking such as `A > B > C` marks only the first entry; anything after
   `因为`/`由于` is treated as the explanation, not a recommendation). Highlighting
