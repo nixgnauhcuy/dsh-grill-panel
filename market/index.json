@@ -50,6 +50,18 @@
       },
       "versions": [
         {
+          "version": "0.3.1",
+          "publishTimestamp": 1796645673,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/nixgnauhcuy/dsh-grill-panel",
+            "commit": "a588a3d72bb5fb4b2848403e94e0613e5e3163f8"
+          },
+          "engines": {
+            "dsh": ">=0.2.2-rc.3 <0.3.0"
+          }
+        },
+        {
           "version": "0.3.0",
           "publishTimestamp": 1796535958,
           "source": {
